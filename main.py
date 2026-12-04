@@ -2,7 +2,9 @@ import json,os,re
 F=lambda s:re.findall(r'[^\W_]+',s)
 N=lambda w:w!='I'and w[0].isupper()
 L=lambda s:' '.join(x.lower()for x in F(s))
-d=json.load(open('/input/'+(f:=sorted(x for x in os.listdir('/input')if x[-3:]=='.in')[0])))
+try:f=sorted(x for x in os.listdir('/input')if x[-3:]=='.in')[0]
+except:exit()
+d=json.load(open('/input/'+f))
 n,m,h,s=d.values()
 q={w.lower()for w in F(s)if len(w)>2}
 R=[]
